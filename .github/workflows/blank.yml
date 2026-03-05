@@ -1,0 +1,28 @@
+name: War News Automation
+
+on:
+  schedule:
+    - cron: '0 */5 * * *'  # පැය 5කට සැරයක් run වේ (ඔයා Task Scheduler එකේ දුන්න වෙලාවමයි)
+  workflow_dispatch:      # ඔබට අවශ්‍ය වෙලාවක manual run කිරීමට
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Python Script
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+        run: python warnews.py # මෙතනට ඔයා run කරන්න ඕන ප්‍රධාන file එකේ නම දෙන්න
